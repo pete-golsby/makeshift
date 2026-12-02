@@ -1,10 +1,445 @@
 <!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hello World</title></head>
-<body><h1>Hello World</h1><p>This site is coming soon.</p></body>
-</html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MakeShift – Creative Health Program</title>
+<meta name="description" content="The Creative Health Program gives your team simple creative practices to settle, connect and look after each other.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#252322; --ink-2:#4A4542; --muted:#6B5E55;
+  --paper:#FDF8ED; --sand:#F4E8DD; --sand-2:#EADDD0; --tile:#E2D0C6; --blush:#FFDED3;
+  --rust:#B8430F; --accent:#FF692E;
+  --rule:rgba(34,38,42,.2); --rule-soft:rgba(34,38,42,.14);
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
+  --gutter:120px; --pad-y:120px;
+  --h1:105px; --h2:80px; --h2-sm:61px; --lead:24px; --body:20px;
+  --logo-scale:1;
+}
+/* Brand palette is light-only by design */
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:var(--ink)} a:hover{color:var(--rust)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.wrap{max-width:1440px;margin:0 auto;padding:var(--pad-y) var(--gutter)}
+.display{font-family:var(--display);font-weight:600}
+.eyebrow{font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rust)}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h2{font-family:var(--display);font-weight:600;font-size:var(--h2);line-height:1.1}
+.lead{font-size:var(--lead);line-height:1.4;color:var(--ink-2)}
+.stack{display:flex;flex-direction:column}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:80px;align-items:center}
 
+/* Buttons */
+.btn{font-family:var(--display);display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 30px;border-radius:999px;font-size:18px;font-weight:600;text-decoration:none;border:2px solid transparent;transition:transform .15s ease,background-color .15s ease}
+.btn svg{flex-shrink:0}
+.btn-solid{background:var(--accent);color:#fff}
+.btn-solid:hover{color:#fff;background:#F25A1F}
+.btn-line{border-color:var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.btn:hover svg{transform:translateX(3px)} .btn svg{transition:transform .15s ease}
 
+/* Header */
+.site-header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule-soft)}
+.site-header .bar{max-width:1440px;margin:0 auto;height:120px;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand img{width:200px;height:86px}
+.nav{display:flex;align-items:center;gap:40px}
+.nav a{font-family:var(--display);font-size:22px;text-decoration:none;line-height:1.6}
+.nav .pill{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:2px solid var(--ink);border-radius:999px}
+.nav .pill:hover{background:var(--ink);color:var(--paper)}
+.menu-btn{display:none;width:44px;height:44px;align-items:center;justify-content:center;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:0}
+.header-cta{display:none}
 
+/* Hero */
+.hero h1{font-family:var(--display);font-weight:600;font-size:var(--h1);line-height:.9}
+.hero .copy{gap:32px}
+.hero .lead{max-width:520px}
+.hero-img{width:100%;height:560px;object-fit:cover;object-position:42% center;border-radius:32px}
 
+/* Clients */
+.clients{border-top:1px solid rgba(34,38,42,.12);padding:48px 0 56px;display:flex;flex-direction:column;align-items:center;gap:28px}
+.marquee{width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marquee 60s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}.marquee{overflow-x:auto}}
+.logo-set{display:flex;align-items:center;gap:72px;padding-right:72px;flex-shrink:0}
+.logo-set img{height:calc(var(--h) * var(--logo-scale));width:auto;opacity:.8;flex-shrink:0}
 
+/* What is CFA */
+.cfa{background:var(--blush)}
+.cfa .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px}
+.cfa h2{max-width:900px}
+.cfa p{font-size:var(--lead);line-height:1.4;font-weight:600;max-width:760px}
+.cfa p span{font-weight:400}
+.cfa .btn{margin-top:8px}
+
+/* Program */
+.program{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:96px;align-items:center}
+.program .facts{padding:32px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-family:var(--display);font-size:47px;font-weight:600;line-height:1.2}
+.objectives{gap:18px}
+.objectives strong{font-size:var(--lead);font-weight:700}
+.objectives li{display:flex;gap:14px;align-items:flex-start;font-size:var(--body);line-height:1.4}
+.objectives ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.objectives svg{flex-shrink:0;margin-top:3px}
+.phone{width:380px;height:780px;padding:14px;border-radius:56px;background:#16191B;box-shadow:0 40px 80px -30px rgba(34,38,42,.45)}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:44px;background:#FCF8EE;overflow:hidden}
+.phone .screen img{width:100%;height:100%;object-fit:cover;object-position:23.5% 0}
+.phone .notch{position:absolute;top:10px;left:50%;margin-left:-48px;width:96px;height:26px;border-radius:999px;background:#16191B}
+
+/* Five elements */
+.elements{background:var(--sand)}
+.el-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0}
+.el{display:flex;flex-direction:column;gap:12px;padding:16px 16px 28px;border-radius:20px;background:var(--tile)}
+.el .art{height:180px;margin-bottom:12px;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:20px;background:transparent}
+.el .num,.el h3,.el p{padding:0 4px}
+.el .art img{max-height:160px;object-fit:contain}
+.el .num{font-family:var(--display);font-size:18px;color:var(--rust)}
+.el h3{font-family:var(--display);font-size:30px;font-weight:600;line-height:1.15}
+.el p{font-size:var(--body);line-height:1.4}
+.placeholder{background:#FFF3B0;padding:0 4px;border-radius:4px}
+
+/* In the box */
+.box-list{display:flex;flex-direction:column}
+.box-list div{padding:20px 0;border-top:1px solid var(--rule);font-size:var(--body);line-height:1.4}
+.box-list div:last-of-type{border-bottom:1px solid var(--rule)}
+.box-list strong{font-weight:700}
+.box-list .btn{margin-top:32px;align-self:flex-start}
+.kit{width:100%;height:420px;object-fit:contain}
+
+/* How it works */
+.how{background:var(--sand)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;list-style:none;margin:0;padding:0}
+.steps li{display:flex;flex-direction:column;gap:16px}
+.steps .n{width:52px;height:52px;border-radius:999px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:20px;font-weight:600}
+.steps h3{font-family:var(--display);font-size:34px;font-weight:600}
+.steps p{font-size:var(--body);line-height:1.4}
+
+/* Who */
+.who-img{width:100%;height:480px;object-fit:cover;object-position:60% center;border-radius:32px}
+
+/* Testimonials */
+.voices{background:var(--sand)}
+.feature-quote{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:64px;align-items:end}
+.feature-quote blockquote{font-family:var(--display);font-size:52px;line-height:1.2;font-weight:600}
+.feature-quote figcaption{display:flex;flex-direction:column;gap:4px;padding-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{padding:36px;border-radius:16px;display:flex;flex-direction:column;gap:18px;background:var(--sand-2)}
+.card blockquote{font-size:var(--lead);line-height:1.4}
+.card figcaption{display:flex;flex-direction:column;gap:2px;margin-top:auto}
+.who-name{font-size:16px;font-weight:700}
+.who-role{font-size:15px;color:var(--ink-2)}
+
+/* About */
+.about-art{height:380px;border-radius:32px;background:var(--sand);display:flex;align-items:center;justify-content:center;padding:48px}
+.about-art img{max-height:100%;object-fit:contain}
+.about h2{font-size:var(--h2-sm)}
+
+/* Final CTA */
+.final{background:var(--blush)}
+.final .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px}
+.final h2{font-size:var(--h2-sm)}
+.final p{font-size:var(--lead);line-height:1.4;max-width:640px}
+.final .btn-solid{color:var(--paper)}
+.final .mail{font-size:18px;font-weight:600}
+
+/* Footer */
+.site-footer{background:var(--rust);color:#E9E4DC}
+.site-footer .wrap{padding-top:64px;padding-bottom:96px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:80px;align-items:start}
+.site-footer img{width:181px;height:79px}
+.site-footer .tag{font-size:17px}
+.site-footer p{font-size:16px;line-height:1.65;color:#F1E3D8}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1200px){
+  :root{--gutter:64px;--pad-y:96px;--h1:84px;--h2:64px;--h2-sm:52px}
+  .el-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .program{grid-template-columns:minmax(0,1fr) 320px;gap:64px}
+  .phone{width:320px;height:657px}
+}
+@media (max-width:900px){
+  :root{--gutter:24px;--pad-y:64px;--h1:61px;--h2:48px;--h2-sm:40px;--lead:18px;--body:17px;--logo-scale:.7}
+  .site-header .bar{height:72px;padding:0 20px 0 24px}
+  .brand img{width:93px;height:40px}
+  .menu-btn{display:inline-flex}
+  .header-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;font-family:var(--display);font-size:15px;font-weight:600;text-decoration:none}
+  .head-right{display:flex;align-items:center;gap:8px}
+  .nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--rule-soft);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 20px}
+  .nav.open{display:flex}
+  .nav a{padding:10px 0;font-size:24px}
+  .nav .pill{display:none}
+  .split,.program,.feature-quote,.cards,.site-footer .wrap{grid-template-columns:1fr}
+  .split{gap:40px}
+  .hero.wrap{padding-top:32px;padding-bottom:48px}
+  .hero .copy{gap:24px}
+  .hero .btn-solid{align-self:stretch}
+  .hero-img{height:300px;border-radius:24px}
+  .clients{padding:32px 0 40px;gap:20px}
+  .logo-set{gap:44px;padding-right:44px}
+  .marquee-track{animation-duration:45s}
+  .program{gap:48px}
+  .program .facts{font-size:32px;padding:24px 0}
+  .phone{width:min(300px,100%);height:616px;margin:0 auto;border-radius:48px;padding:12px}
+  .phone .screen{border-radius:38px}
+  .el-grid{grid-template-columns:1fr;gap:20px}
+  .el .art{height:180px}
+  .el h3{font-size:30px}
+  .elements .intro{order:2}
+  .steps{grid-template-columns:1fr;gap:36px}
+  .steps h3{font-size:28px}
+  .kit{height:260px}
+  .who-img{height:300px;border-radius:24px}
+  .who .split{display:flex;flex-direction:column-reverse}
+  .feature-quote{gap:24px}
+  .feature-quote blockquote{font-size:32px}
+  .card{padding:28px}
+  .card blockquote{font-size:18px}
+  .about-art{height:260px;border-radius:24px;padding:32px}
+  .site-footer .wrap{gap:32px;padding-top:48px;padding-bottom:64px}
+  .box-list div{font-size:var(--body)}
+  .btn{min-height:52px;font-size:17px;padding:0 26px}
+}
+</style>
+</head>
+<body>
+<header class="site-header" id="top">
+  <div class="bar">
+    <a class="brand" href="#top"><img src="img/logo.svg" alt="MakeShift"></a>
+    <div class="head-right">
+      <a class="header-cta" href="https://form.typeform.com/to/GEUwdBcL" target="_blank" rel="noopener">Register interest</a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="#program">The program</a>
+        <a href="#about">About</a>
+        <a class="pill" href="https://form.typeform.com/to/GEUwdBcL" target="_blank" rel="noopener">Register interest</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap split hero">
+    <div class="stack copy">
+      <h1>Mental health at work</h1>
+      <p class="lead">The Creative Health Program gives your team simple creative practices to settle, connect and look after each other.</p>
+      <a class="btn btn-solid" style="align-self:flex-start" href="https://form.typeform.com/to/GEUwdBcL" target="_blank" rel="noopener">Register your interest
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <img class="hero-img" src="img/hero.jpg" alt="Illustration of two people with backpacks walking a winding path towards a rising sun, from the Creative Health Program">
+  </section>
+
+  <section class="clients" aria-label="Our clients">
+    <span class="eyebrow">Our clients</span>
+    <div class="marquee">
+      <div class="marquee-track">
+        <div class="logo-set">
+          <img src="img/c-quickbooks.png" alt="QuickBooks" style="--h:36px">
+          <img src="img/c-sydney-zoo.png" alt="Sydney Zoo" style="--h:54px">
+          <img src="img/c-opera-house.png" alt="Sydney Opera House" style="--h:57px">
+          <img src="img/c-amp.png" alt="AMP" style="--h:55px">
+          <img src="img/c-support-act.png" alt="Support Act" style="--h:34px">
+          <img src="img/c-black-dog.png" alt="Black Dog Institute" style="--h:53px">
+          <img src="img/c-abc.png" alt="ABC" style="--h:41px">
+          <img src="img/c-central-coast.png" alt="Central Coast Council" style="--h:64px">
+          <img src="img/c-carclew.png" alt="Carclew" style="--h:44px">
+          <img src="img/c-adc.png" alt="Australian Design Centre" style="--h:64px">
+          <img src="img/c-aam.png" alt="Association of Artist Managers" style="--h:45px">
+          <img src="img/c-atlassian.png" alt="Atlassian" style="--h:24px">
+          <img src="img/c-ikea.png" alt="IKEA" style="--h:50px">
+          <img src="img/c-aspect.png" alt="Autism Spectrum Australia" style="--h:50px">
+          <img src="img/c-nsw-health.png" alt="NSW Health" style="--h:55px">
+        </div>
+        <div class="logo-set" aria-hidden="true">
+          <img src="img/c-quickbooks.png" alt="" style="--h:36px">
+          <img src="img/c-sydney-zoo.png" alt="" style="--h:54px">
+          <img src="img/c-opera-house.png" alt="" style="--h:57px">
+          <img src="img/c-amp.png" alt="" style="--h:55px">
+          <img src="img/c-support-act.png" alt="" style="--h:34px">
+          <img src="img/c-black-dog.png" alt="" style="--h:53px">
+          <img src="img/c-abc.png" alt="" style="--h:41px">
+          <img src="img/c-central-coast.png" alt="" style="--h:64px">
+          <img src="img/c-carclew.png" alt="" style="--h:44px">
+          <img src="img/c-adc.png" alt="" style="--h:64px">
+          <img src="img/c-aam.png" alt="" style="--h:45px">
+          <img src="img/c-atlassian.png" alt="" style="--h:24px">
+          <img src="img/c-ikea.png" alt="" style="--h:50px">
+          <img src="img/c-aspect.png" alt="" style="--h:50px">
+          <img src="img/c-nsw-health.png" alt="" style="--h:55px">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cfa">
+    <div class="wrap">
+      <h2>What is Creative First Aid?</h2>
+      <p>Creative First Aid uses our natural creativity to protect and support mental health. <span>Small, simple practices help your team pause, reset and reconnect — anywhere, any time.</span></p>
+      <a class="btn btn-line" href="https://form.typeform.com/to/GEUwdBcL" target="_blank" rel="noopener">Register your interest
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="elements">
+    <div class="wrap stack" style="gap:40px">
+      <div class="stack" style="gap:16px">
+        <span class="eyebrow">The Five Elements</span>
+        <h2>A simple framework for everyday care</h2>
+      </div>
+      <p class="lead intro" style="color:var(--ink);max-width:760px">Together they give structure to your own prescribing, and give your team a shared language for safer, more human ways of working.</p>
+      <ol class="el-grid">
+        <li class="el"><div class="art"><img src="img/el-curiosity.png" alt="A wide-eyed owl"></div><span class="num">01</span><h3>Curiosity</h3><p>Moving through the world with a little more curiosity.</p></li>
+        <li class="el"><div class="art"><img src="img/el-safekeeping.png" alt="Two open hands"></div><span class="num">02</span><h3>Safekeeping</h3><p>Making it safe to slow down and check in.</p></li>
+        <li class="el"><div class="art"><img src="img/el-self-compassion.png" alt="A person holding a heart to their chest"></div><span class="num">03</span><h3>Self-Compassion</h3><p>Giving yourself the same kindness you give others.</p></li>
+        <li class="el"><div class="art"><img src="img/el-inch.png" alt="A ball of string unwinding"></div><span class="num">04</span><h3>Inch-by-Inch</h3><p>One tiny step instead of waiting until you’re ready for a big one.</p></li>
+        <li class="el"><div class="art"><img src="img/el-playfulness.png" alt="A person painting with a giant brush"></div><span class="num">05</span><h3>Playfulness</h3><p>Permission to play without an agenda.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="program" class="wrap program">
+    <div class="stack" style="gap:48px">
+      <div class="stack" style="gap:16px">
+        <span class="eyebrow">The program</span>
+        <h2>6 modules.<br>6–8 weeks.<br>40–50 hours.</h2>
+      </div>
+      <div class="stack" style="gap:36px">
+        <p class="lead">A blended, self-paced program that builds nervous system literacy and creative practice into everyday work — for you, and for the people you care for.</p>
+        <div class="stack objectives">
+          <strong>Program objectives</strong>
+          <ul>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8430F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Develop nervous system literacy as a method of care, for yourself and others</span></li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8430F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Learn the neuroscience behind creative practice for mental health support, and promote creativity as integral to workplace wellbeing</span></li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8430F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Master the Five Elements of Creative First Aid methodology</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="phone">
+      <div class="screen">
+        <img src="img/app-screen.jpg" alt="A screen from the Creative Health Program: the One-minute Arrival microdose, with an audio player and written steps">
+        <div class="notch" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="who">
+    <div class="wrap split">
+      <img class="who-img" src="img/who.jpg" alt="Two hospital staff chatting in a corridor">
+      <div class="stack" style="gap:24px">
+        <span class="eyebrow">Who it’s for</span>
+        <h2>For anyone who supervises staff or students.</h2>
+        <p class="lead">Leaders, wellbeing officers, HR managers, community development workers, allied health workers, clinicians and hospital caregivers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap split" style="align-items:start">
+    <div class="stack" style="gap:64px">
+      <div class="stack" style="gap:16px">
+        <span class="eyebrow">What’s in the box?</span>
+        <h2>Everything your team needs to get started</h2>
+      </div>
+      <img class="kit" src="img/kit.png" alt="Illustration of a first aid kit filled with art supplies and flowers, from the Creative Health Program">
+    </div>
+    <div class="box-list">
+      <div><strong>Blended learning.</strong> Flexible format, self-directed delivery.</div>
+      <div><strong>6 micro-learning modules.</strong> 6–8 weeks, self-paced online, 40–50 hours in total.</div>
+      <div><strong>Many ways to learn.</strong> Self-directed activities, workplace application, visual, audio and theory.</div>
+      <div><strong>3 live online sessions.</strong> 1.5 hours each, before and after the modules, for onboarding and plan building.</div>
+      <div><strong>Certificate of Completion.</strong> Plus a Creative First Aid–informed workplace kit.</div>
+      <a class="btn btn-solid" href="https://form.typeform.com/to/GEUwdBcL" target="_blank" rel="noopener">Register your interest
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap stack" style="gap:56px">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><span class="n" aria-hidden="true">1</span><h3>Get started</h3><p>A 1.5-hour online onboarding session brings your group together before the modules begin.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><h3>Learn at your own pace</h3><p>6 micro-learning modules over 6–8 weeks, self-paced online, with activities you apply at work.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3>Build your plan</h3><p>Live online sessions help you build a plan for bringing Creative First Aid into your workplace.</p></li>
+        <li><span class="n" aria-hidden="true">4</span><h3>Get certified</h3><p>Finish with a Certificate of Completion and a Creative First Aid–informed workplace kit.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="voices">
+    <div class="wrap stack" style="gap:56px">
+      <div class="stack" style="gap:16px">
+        <span class="eyebrow">From the pilot</span>
+        <h2>What participants are saying</h2>
+      </div>
+      <figure class="feature-quote">
+        <blockquote>“If I haven’t done practice during the day, I can actually tell by the end of the day — I’m more snappy.”</blockquote>
+        <figcaption>
+          <span style="font-size:18px;font-weight:700">Wendy</span>
+          <span style="font-size:16px;color:var(--muted)">Director of Nursing</span>
+          <span style="margin-top:12px;font-size:16px;line-height:1.5;font-weight:600">Now opens her team meetings with a five senses reboot.</span>
+        </figcaption>
+      </figure>
+      <div class="cards">
+        <figure class="card"><blockquote>“…these are kind of pattern interrupts that might actually be possible to do in that sort of a situation — whether you’re waiting to be seen or waiting for test results.”</blockquote><figcaption><span class="who-name">Steph</span><span class="who-role">Registered Nurse, Ambulatory Emergency Care</span></figcaption></figure>
+        <figure class="card"><blockquote>“My mind is on how do I sustain this without me being there. How do we scale it to other areas?”</blockquote><figcaption><span class="who-name">Mara</span><span class="who-role">Senior Hospital Leader</span></figcaption></figure>
+        <figure class="card"><blockquote>“The set up for the modules is very engaging and in bite size which is less daunting.”</blockquote><figcaption><span class="who-name">Pilot participant</span><span class="who-role">Program survey</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap split about">
+    <div class="about-art"><img src="img/faces.png" alt="Illustration of four different faces"></div>
+    <div class="stack" style="gap:24px">
+      <span class="eyebrow">About MakeShift</span>
+      <h2>We believe creativity is essential to everyday care.</h2>
+      <p class="lead">At MakeShift we help people and teams use creative practice to support mental health and wellbeing.</p>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Bring the Creative Health Program to your team.</h2>
+      <p>Register your interest and we’ll be in touch about getting your team started.</p>
+      <a class="btn btn-solid" href="https://form.typeform.com/to/GEUwdBcL" target="_blank" rel="noopener">Register your interest
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      <a class="mail" href="mailto:hello@makeshift.org.au">hello@makeshift.org.au</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="stack" style="gap:10px">
+      <img src="img/logo-footer.svg" alt="MakeShift">
+      <span class="tag">Tools for creative wellbeing</span>
+    </div>
+    <p>We acknowledge the Traditional Custodians of Dharawal Country, the land of the Wodi Wodi people, and pay our respects to Elders past and present.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'), nav=document.getElementById('site-nav');
+  if(!btn||!nav) return;
+  btn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open menu');}
+  });
+})();
+</script>
+
+</body></html>
